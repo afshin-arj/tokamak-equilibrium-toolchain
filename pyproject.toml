@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tokameq"
+version = "0.3.0"
+description = "Tokamak equilibrium toolchain: synthetic truth, offline & real-time reconstruction (multi-machine)."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{name = "Afshin Arjhangmehr"}]
+license = {text = "TBD"}
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "pydantic>=2.6",
+  "pyyaml>=6.0",
+  "rich>=13.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+tokameq = "tokameq.cli:main"

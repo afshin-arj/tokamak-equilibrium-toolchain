@@ -1,0 +1,6 @@
+name: "MAST-like (example)"
+major_radius_m: 0.86
+minor_radius_m: 0.65
+coils:
+  format: "csv"
+  path: "data/mast_like/coils.csv"

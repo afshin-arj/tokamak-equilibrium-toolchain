@@ -1,0 +1,12 @@
+# Dependency lock for tokamak-equilibrium-toolchain
+# © 2026 Afshin Arjhangmehr
+
+pypi:
+  freegsnke: "==2.1.0"
+  gsfit: "==0.0.3"
+
+git:
+  rtgsfit:
+    url: "https://github.com/tokamak-energy/rtgsfit"
+    ref: "v0.1.0-rollback"
+    sha: "5ff872d"

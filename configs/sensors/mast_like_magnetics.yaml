@@ -1,0 +1,3 @@
+name: "MAST-like magnetics (example)"
+format: "csv"
+path: "data/mast_like/sensors_magnetics.csv"

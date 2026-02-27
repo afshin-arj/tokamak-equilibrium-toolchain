@@ -1,0 +1,27 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Bootstrap (PyPI pinned)
+        env:
+          DEPS_MODE: pypi
+        run: |
+          chmod +x bootstrap.sh
+          ./bootstrap.sh
+      - name: Tests
+        run: |
+          source .venv/bin/activate
+          pytest -q
+      - name: Smoke synth
+        run: |
+          source .venv/bin/activate
+          tokameq synth --machine configs/machines/mast_like.yaml --sensors configs/sensors/mast_like_magnetics.yaml --run-cfg configs/runs/synth_default.yaml --out runs/ci_synth
